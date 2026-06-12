@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle at top,#5b0b89,#130022 75%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Times New Roman",serif;
+    touch-action:manipulation;
+}
+
+.gift{
+    position:absolute;
+    z-index:100;
+    font-size:28vw;
+    cursor:pointer;
+    user-select:none;
+    animation:giftMove 1.2s infinite alternate;
+}
+
+@keyframes giftMove{
+    from{ transform:scale(1) rotate(-5deg); }
+    to{ transform:scale(1.12) rotate(5deg); }
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:20px;
+    text-align:center;
+    opacity:0;
+    transform:scale(0);
+    transition:0.8s ease;
+    z-index:10;
+}
+
+.container.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+h1{
+    font-size:clamp(42px, 13vw, 80px);
+    margin:0;
+    color:gold;
+    line-height:1.05;
+    text-shadow:
+        0 0 10px white,
+        0 0 25px gold,
+        0 0 50px orange,
+        0 0 90px #ff00ff;
+    animation:glow 1.8s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 15px white,0 0 30px gold;
+    }
+    to{
+        text-shadow:0 0 25px white,0 0 60px gold,0 0 100px cyan;
+    }
+}
+
+.sub{
+    color:white;
+    font-size:clamp(15px, 4vw, 26px);
+    margin-top:16px;
+    letter-spacing:2px;
+}
+
+.cake{
+    position:relative;
+    width:180px;
+    height:120px;
+    margin:38px auto 0;
+}
+
+.layer1{
+    position:absolute;
+    bottom:0;
+    width:180px;
+    height:60px;
+    background:#ffb3c6;
+    border-radius:15px;
+}
+
+.layer2{
+    position:absolute;
+    bottom:48px;
+    left:22px;
+    width:136px;
+    height:48px;
+    background:#ffc8dd;
+    border-radius:15px;
+}
+
+.candle{
+    position:absolute;
+    width:12px;
+    height:38px;
+    background:white;
+    top:-18px;
+    border-radius:5px;
+}
+
+.flame{
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:gold;
+    border-radius:50%;
+    top:-14px;
+    left:-2px;
+    box-shadow:0 0 15px orange,0 0 30px yellow;
+    animation:flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.15) translateY(-2px); }
+}
+
+.balloon{
+    position:absolute;
+    width:50px;
+    height:68px;
+    border-radius:50%;
+    animation:float 5s ease-in-out infinite;
+    opacity:0.9;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:65px;
+    background:white;
+    left:50%;
+    top:68px;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-22px); }
+    100%{ transform:translateY(0); }
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:explode 3s ease-out forwards;
+    pointer-events:none;
+}
+
+@keyframes explode{
+    0%{
+        transform:translate(0,0) rotate(0deg) scale(0);
+        opacity:1;
+    }
+    100%{
+        transform:translate(var(--x),var(--y)) rotate(720deg) scale(1);
+        opacity:0;
+    }
+}
+
+.star{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:starMove 3s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes starMove{
+    from{
+        transform:translateY(0) scale(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-320px) scale(1.8);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="gift" id="gift">🎁</div>
+
+<div class="balloon" style="left:6%; top:12%; background:#ff4d6d;"></div>
+<div class="balloon" style="left:16%; top:32%; background:#ffd60a;"></div>
+<div class="balloon" style="right:6%; top:14%; background:#00f5d4;"></div>
+<div class="balloon" style="right:18%; top:34%; background:#9d4edd;"></div>
+
+<div class="container" id="main">
+    <h1>𝑯𝒂𝒑𝒑𝒚<br>𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚</h1>
+    <div class="sub">✨ HAVE A WONDERFUL DAY ✨</div>
+
+    <div class="cake">
+        <div class="layer1"></div>
+        <div class="layer2"></div>
+
+        <div class="candle" style="left:38px;">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle" style="left:84px;">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle" style="left:130px;">
+            <div class="flame"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const gift = document.getElementById("gift");
+const main = document.getElementById("main");
+
+gift.addEventListener("click", openGift);
+gift.addEventListener("touchstart", openGift);
+
+let opened = false;
+
+function openGift(){
+    if(opened) return;
+    opened = true;
+
+    gift.style.display = "none";
+    main.classList.add("show");
+
+    burst(window.innerWidth / 2, window.innerHeight / 2);
+    stars(window.innerWidth / 2, window.innerHeight / 2);
+}
+
+function burst(x, y){
+    const colors = ["#ff4d6d","#ffd60a","#00f5d4","#ffffff","#9d4edd","#ff8500"];
+
+    for(let i = 0; i < 130; i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = x + "px";
+        c.style.top = y + "px";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 90 + Math.random() * 360;
+
+        c.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        c.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+
+function stars(x, y){
+    for(let i = 0; i < 30; i++){
+        const s = document.createElement("div");
+        s.className = "star";
+        s.textContent = "✦";
+        s.style.left = x + (Math.random() * 260 - 130) + "px";
+        s.style.top = y + (Math.random() * 160 - 80) + "px";
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
